@@ -13,21 +13,20 @@ grid and portfolios.
 | `task1_value_iteration.ipynb` | **Task 1.** Section 0 prints the market and checks the brief's requirements; Section 1 runs value iteration → **Figure 1** |
 | `task2_policy_iteration.ipynb` | **Task 2.** Policy iteration → **Figure 2**, **Table 1**, comparison with Task 1 |
 | `task3_monte_carlo.ipynb` | **Task 3.** Exploring starts and two ε-greedy runs → **Figure 3**, **Table 2** |
-| `report/` | Two-page report `report.tex` and every output image: `value_iteration.png` (Fig. 1), `policy_iteration.png` (Fig. 2), `exploration_sensitivity.png` (Fig. 3), `table1.png`, `table2.png` |
-| `requirements.txt` | Python packages |
-
-The notebooks are saved with their outputs, so results can be read without running them.
+The notebooks are saved with their outputs, so results (including every figure and table)
+can be read without running them. Running a task notebook also saves its figures and tables as
+PNG files in the repository root.
 
 ## Setup (once, shared by all three tasks)
 
 - Python ≥ 3.10 (tested with Python 3.14.7)
-- Packages in `requirements.txt`: numpy, matplotlib, Jupyter (tested with numpy 2.5.2,
-  matplotlib 3.11.1, notebook 7.6.3, nbconvert 7.17.1)
+- Packages: numpy, matplotlib, Jupyter (tested with numpy 2.5.2, matplotlib 3.11.1,
+  notebook 7.6.3, nbconvert 7.17.1)
 
 ```bash
-git clone https://github.com/<user>/<repository>.git
-cd <repository>
-python -m pip install -r requirements.txt
+git clone https://github.com/JJohnsonFeng/MH6832-Feng-Jiayang-G2603928L.git
+cd MH6832-Feng-Jiayang-G2603928L
+python -m pip install numpy matplotlib notebook nbconvert ipykernel
 ```
 
 (On Windows, use `py` instead of `python` if `python` is not found.)
@@ -36,7 +35,7 @@ Run every command below from the repository root: each task notebook loads `mark
 from the same folder with `%run market.ipynb`. The tasks are independent and can be run in any
 order; each recomputes whatever it needs (Task 2 reruns value iteration for its comparison,
 Task 3 reruns policy iteration for v*). Each command executes the notebook and saves the
-outputs in it and the figures in `report/`.
+outputs in it and the figures and tables as PNG files in the repository root.
 
 Interactive alternative for any task: run `python -m jupyter notebook`, open the notebook and
 choose *Run → Run All Cells*.
@@ -56,7 +55,7 @@ wealth level and plots v_k(x0) against the sweep k (Figure 1).
 python -m jupyter nbconvert --to notebook --execute --inplace task1_value_iteration.ipynb
 ```
 
-**Output.** `report/value_iteration.png` (Figure 1). Expected: 348 sweeps;
+**Output.** `value_iteration.png` (Figure 1). Expected: 348 sweeps;
 v(x0) = 12.574018; greedy portfolio at x0 = Growth.
 
 ## Task 2 — Policy iteration
@@ -74,7 +73,7 @@ Table 1 (choices at wealth 75, 95, 115, 135) and compares the result with value 
 python -m jupyter nbconvert --to notebook --execute --inplace task2_policy_iteration.ipynb
 ```
 
-**Output.** `report/policy_iteration.png` (Figure 2), `report/table1.png` (Table 1). Expected:
+**Output.** `policy_iteration.png` (Figure 2), `table1.png` (Table 1). Expected:
 v_π(x0) = 12.11613 → 12.56785 → 12.57294 → 12.57402; max |v_VI − v_PI| = 1.81e-07; the
 VI and PI policies agree at all 70 wealth levels.
 
@@ -97,7 +96,7 @@ nbconvert's default cell timeout.
 python -m jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=-1 task3_monte_carlo.ipynb
 ```
 
-**Output.** `report/exploration_sensitivity.png` (Figure 3), `report/table2.png` (Table 2).
+**Output.** `exploration_sensitivity.png` (Figure 3), `table2.png` (Table 2).
 Expected: final gaps 0.0891 (exploring starts), 0.0702 (ε = 0.05), 0.1101 (ε = 0.2);
 Table 2 fraction Low / fraction High / mean τ: exploring starts 0.9259 / 0.0741 / 351.39,
 ε = 0.05 0.8851 / 0.1149 / 349.44.
