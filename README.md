@@ -13,6 +13,7 @@ grid and portfolios.
 | `task1_value_iteration.ipynb` | **Task 1.** Section 0 prints the market and checks the brief's requirements; Section 1 runs value iteration → **Figure 1** |
 | `task2_policy_iteration.ipynb` | **Task 2.** Policy iteration → **Figure 2**, **Table 1**, comparison with Task 1 |
 | `task3_monte_carlo.ipynb` | **Task 3.** Exploring starts and two ε-greedy runs → **Figure 3**, **Table 2** |
+
 The notebooks are saved with their outputs, so results (including every figure and table)
 can be read without running them. Running a task notebook also saves its figures and tables as
 PNG files in the repository root.
